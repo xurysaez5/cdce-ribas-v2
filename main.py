@@ -327,7 +327,7 @@ else:
                 tabla_auditoria = "estudiantes" if modulo == "Estudiantes" else "personal" if modulo in ["Docentes", "Personal No Docente"] else "condicion_laboral"
                 col_mes = "mes_carga" if tabla_auditoria != "condicion_laboral" else "mes"
                 
-                res_aud = supabase.table(tabla_auditoria).select("escuela_id").eq(col_mes, mes_sel).in_("escuela_id", ids_para_query).execute()
+                res_aud = supabase.table(tabla_auditoria).select("escuela_id").eq(col_mes, mes_sel).eq("ano_escolar", "2026-2027").in_("escuela_id", ids_para_query).execute()
                 ids_cargados = set([r['escuela_id'] for r in res_aud.data]) if res_aud.data else set()
                 
                 st.markdown(f"**Instituciones {tipo_rep}:**")
@@ -366,7 +366,7 @@ else:
             ids_para_query = [df_ver[df_ver['nombre_actual'] == inst_nom]['id'].values[0]]
 
 if modulo == "Condición Laboral":
-            res_lab = supabase.table("condicion_laboral").select("*").eq("mes", mes_sel).in_("escuela_id", ids_para_query).execute()
+            res_lab = supabase.table("condicion_laboral").select("*").eq("mes", mes_sel).eq("ano_escolar", "2026-2027").in_("escuela_id", ids_para_query).execute()
             df_lab = pd.DataFrame(res_lab.data)
             
             if not df_lab.empty:
@@ -412,11 +412,11 @@ if modulo == "Condición Laboral":
 if modulo == "Estudiantes":
     
             tabla, col_v, col_h, col_av, col_ah = "estudiantes", "varones", "hembras", "asistencia_varones", "asistencia_hembras"
-            query = supabase.table(tabla).select("*").eq("mes_carga", mes_sel).in_("escuela_id", ids_para_query)
+            query = supabase.table(tabla).select("*").eq("mes_carga", mes_sel).eq("ano_escolar", "2026-2027").in_("escuela_id", ids_para_query)
 else:
             tabla, col_v, col_h, col_av, col_ah = "personal", "varones_contratados", "hembras_contratadas", "asistencia_v", "asistencia_h"
             roles = ["Docente"] if modulo == "Docentes" else ["Administrativo", "Obrero", "Cocineras", "Vigilantes"]
-            query = supabase.table(tabla).select("*").eq("mes_carga", mes_sel).in_("escuela_id", ids_para_query).in_("tipo_personal", roles)
+            query = supabase.table(tabla).select("*").eq("mes_carga", mes_sel).eq("ano_escolar", "2026-2027").in_("escuela_id", ids_para_query).in_("tipo_personal", roles)
 
 res = query.execute()
 df = pd.DataFrame(res.data)
