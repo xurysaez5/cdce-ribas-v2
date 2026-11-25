@@ -84,12 +84,12 @@ def alerta_asistencia():
         st.rerun()
 
 # --- VENTANA DE RESUMEN PARA SUPERVISORES ---
-@st.dialog("📊 Resumen de Cierre: Octubre 2026-2027")
+@st.dialog("📊 Resumen de Cierre: Noviembre 2026-2027")
 def mostrar_resumen_supervisor():
     try:
-        # El supervisor quiere saber el estado de MARZO específicamente
-        mes_consulta = "Octubre"
-        res = supabase.table("estudiantes").select("escuela_id").eq("mes_carga", mes_consulta).execute()
+        # El supervisor quiere saber el estado de un mes específicamente
+        mes_consulta = "Noviembre"
+        res = supabase.table("estudiantes").select("escuela_id").eq("mes_carga", mes_consulta).eq("ano_escolar", "2026-2027").execute()
         df_conteo = pd.DataFrame(res.data)
         
         res_total = supabase.table("escuelas").select("id", count="exact").execute()
