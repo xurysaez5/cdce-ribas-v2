@@ -182,7 +182,7 @@ else:
     c_mes, c_vacio = st.columns([2, 4])
     with c_mes:
         meses = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", 
-                 "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Noviembre"]
+                 "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"]
         # El selector ahora es independiente y funciona para todos los roles
         st.write("")
         mes_anterior_index = (datetime.now().month - 1) % 12
